@@ -6,7 +6,7 @@ import react from "@vitejs/plugin-react";
 import wasm from "vite-plugin-wasm";
 
 const paperPdfPath = fileURLToPath(
-  new URL("../permissionless-simplicity-multisig/out/main.pdf", import.meta.url),
+  new URL("../simplicity-multisig/out/main.pdf", import.meta.url),
 );
 
 // Serve the whitepaper in development when it has been built with `make pdf`.

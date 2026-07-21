@@ -3,7 +3,7 @@ name: Deploy GitHub Pages
 on:
   push:
     branches:
-      - main
+      - master
   workflow_dispatch:
 
 permissions:
@@ -84,13 +84,13 @@ jobs:
 
       - name: Build paper PDF
         continue-on-error: true
-        working-directory: permissionless-simplicity-multisig
+        working-directory: simplicity-multisig
         run: make pdf
 
       - name: Add paper to site
         run: |
-          if [ -f permissionless-simplicity-multisig/out/main.pdf ]; then
-            cp permissionless-simplicity-multisig/out/main.pdf web/dist/paper.pdf
+          if [ -f simplicity-multisig/out/main.pdf ]; then
+            cp simplicity-multisig/out/main.pdf web/dist/paper.pdf
           else
             echo "::warning::Paper PDF was not built; deploying the app without it"
           fi
